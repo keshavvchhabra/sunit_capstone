@@ -1,0 +1,52 @@
+name: Work reminder
+
+# Every day: make a commit, then mention the repo owner on it.
+# The mention is what makes GitHub send a notification.
+on:
+  schedule:
+    # Times are in UTC. 12:37 UTC = 6:07 PM in India.
+    - cron: "37 12 * * *"
+  # "Run workflow" button in the Actions tab
+  workflow_dispatch:
+  # Also runs once whenever this file changes, so a new time can be checked
+  push:
+    branches: [main]
+    paths: [.github/workflows/work-reminder.yml]
+
+permissions:
+  contents: write
+
+concurrency: work-reminder
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Make the reminder commit
+        id: commit
+        run: |
+          # Commits go on their own "reminders" branch, so main and the live site are untouched.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          today=$(TZ=Asia/Kolkata date '+%a %d %b %Y')
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/reminders > /dev/null; then
+            git fetch --quiet --depth=1 origin refs/heads/reminders
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          tree=$(git mktree < /dev/null)
+          sha=$(git commit-tree "$tree" "${parent[@]}" -m "Commit done ✅ Time to work on your projects ($today)")
+          git push --quiet origin "$sha:refs/heads/reminders"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Send the notification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.commit.outputs.sha }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/comments" --silent \
+            -f body="@$OWNER Commit done ✅ Now go work on your projects! 💪"
