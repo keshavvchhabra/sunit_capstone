@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour packs | Scholar's Stash</title>
+<meta name="description" content="Recolour the whole site, your planners and your flashcards, or build your own colour pack.">
+<meta name="theme-color" content="">
+<meta property="og:title" content="Colour packs | Scholar's Stash">
+<meta property="og:description" content="Recolour the whole site, your planners and your flashcards, or build your own colour pack.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shapes.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<script src="js/site.js"></script>
+<main id="main" class="page dots right"><div class="wrap"><div class="row between"><h1>Colour packs</h1><button class="btn" id="reset">Reset to Scholar's Stash colours</button></div><p class="lede">Pick a pack, edit it, or start from scratch. Then choose where it goes. The logo and owl always keep their own colours.</p><div id="incoming"></div>
+<div class="studio"><section class="stack" aria-label="Pack library"><div class="row"><div class="seg" id="groups" role="group" aria-label="Collections"></div></div><div class="packs" id="lib"></div><div class="row"><button class="btn small" id="newPack">New pack from scratch</button><button class="btn ghost small" id="newGroup">New collection</button></div><div class="row"><button class="btn ghost small" id="exportAll">Export my packs</button><label class="btn ghost small file">Import packs<input type="file" id="importFile" accept="application/json,.json"></label></div></section>
+<section class="panel stack" id="editor" aria-label="Pack editor"></section></div>
+<section class="panel stack" aria-label="Where colours apply"><h2>Where colours apply</h2><p>The most specific choice wins: a subject's pack beats its kit, and a kit beats the whole site.</p><div class="assign" id="assign"></div><form class="row" id="addSubject"><label class="sr" for="subName">New subject</label><input type="text" id="subName" maxlength="40" placeholder="Add a subject, e.g. Geography" style="flex:1 1 220px;width:auto"><button class="btn ghost small">Add subject</button></form></section></div></main>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/colours.js"></script>
+</body>
+</html>

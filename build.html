@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build my study kit | Scholar's Stash</title>
+<meta name="description" content="Add your subjects and exam dates and get a study plan that fits your time.">
+<meta name="theme-color" content="">
+<meta property="og:title" content="Build my study kit | Scholar's Stash">
+<meta property="og:description" content="Add your subjects and exam dates and get a study plan that fits your time.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shapes.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<script src="js/site.js"></script>
+<main id="main" class="page dots right"><div class="wrap"><div class="head" style="margin:0"><h1>Build my study kit</h1><p class="lede">Fill in the left, watch the plan appear.</p></div>
+<div class="builder"><form id="form" autocomplete="off"><div class="panel"><h2 style="font-size:1.6rem">What are you sitting?</h2><div id="subs" class="stack"></div><button type="button" class="btn ghost small" id="addSub" style="justify-self:start">Add another subject</button></div>
+<div class="panel"><h2 style="font-size:1.6rem">How much time is realistic?</h2><div class="field"><label for="hours">Study time per day: <output id="hoursOut"></output></label><input type="range" id="hours" min="0.5" max="10" step="0.5" value="2"></div><div class="field" id="startField" hidden><label for="startAt">Start tonight at</label><input type="time" id="startAt"></div></div>
+<div class="panel"><h2 style="font-size:1.6rem">Pick a strategy</h2><div class="seg" id="strategy" role="group" aria-label="Strategy"></div><p id="stratHow"></p><div class="field"><label for="kitName">Name your kit</label><input type="text" id="kitName" maxlength="40" placeholder="Finals, but make it organised"></div><label class="row"><input type="checkbox" id="starter" checked><span>Add starter flashcards where we have them</span></label></div></form>
+<aside class="box stack preview" aria-label="Plan preview"><div id="preview" class="stack" aria-live="polite"></div><button class="btn sun" id="save">Save to My Stash</button></aside></div></div></main>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/build.js"></script>
+</body>
+</html>
