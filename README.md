@@ -3,6 +3,8 @@
 **Scholar's Stash**: study kits for early birds, last-minute legends and one-night warriors.
 Your Exam. Your Strategy. Your Slay.
 
+Live site: https://keshavvchhabra.github.io/sunit_capstone/
+
 Plain HTML, CSS and JavaScript. No build step, no server, no accounts. Everything a student saves stays in their own browser.
 
 ## Run it
